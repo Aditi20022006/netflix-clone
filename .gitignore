@@ -1,0 +1,12 @@
+# Backend
+backend/target/
+backend/.idea/
+backend/*.iml
+
+# Frontend
+netflix-frontend/node_modules/
+netflix-frontend/dist/
+
+# General
+.env
+.DS_Store
