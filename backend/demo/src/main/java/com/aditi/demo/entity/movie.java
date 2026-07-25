@@ -4,26 +4,38 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.JoinColumn;
 @Entity
 public class movie {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     @NotBlank
     private String title;
 
-    @NotBlank
-    private String genre;
+    @NotNull
+    @ManyToOne
+    @JoinColumn(name = "genre_id")
+    private Genre genre;
 
     @NotNull
     private Integer releaseYear;
     private String posterUrl;
     private Double rating;
     private String description;
+
+    private Integer duration;      // in minutes
+    private String certificate;    // U, U/A, PG-13, R
+    private String trailerUrl;
+    private String backdropUrl;
     public movie() {
     }
 
-    public movie(Long id, String title, String genre, Integer releaseYear) {
+    public movie(Long id, String title, Genre genre, Integer releaseYear) {
         this.id = id;
         this.title = title;
         this.genre = genre;
@@ -37,10 +49,6 @@ public class movie {
         this.title = title;
     }
 
-    public void setGenre(String genre) {
-        this.genre = genre;
-    }
-
     public void setReleaseYear(Integer releaseYear) {
         this.releaseYear = releaseYear;
     }
@@ -50,10 +58,6 @@ public class movie {
 
     public String getTitle() {
         return title;
-    }
-
-    public String getGenre() {
-        return genre;
     }
 
     public Integer getReleaseYear() {
@@ -82,5 +86,44 @@ public class movie {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+    public Genre getGenre() {
+        return genre;
+    }
+
+    public void setGenre(Genre genre) {
+        this.genre = genre;
+    }
+
+    public Integer getDuration() {
+        return duration;
+    }
+
+    public String getCertificate() {
+        return certificate;
+    }
+
+    public String getTrailerUrl() {
+        return trailerUrl;
+    }
+
+    public String getBackdropUrl() {
+        return backdropUrl;
+    }
+
+    public void setDuration(Integer duration) {
+        this.duration = duration;
+    }
+
+    public void setCertificate(String certificate) {
+        this.certificate = certificate;
+    }
+
+    public void setTrailerUrl(String trailerUrl) {
+        this.trailerUrl = trailerUrl;
+    }
+
+    public void setBackdropUrl(String backdropUrl) {
+        this.backdropUrl = backdropUrl;
     }
 }
